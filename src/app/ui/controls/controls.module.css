@@ -59,10 +59,10 @@
             }
         }
 
-        .player-count {
+        .input-container {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 32px;
 
             label {
                 font-weight: 500;
@@ -71,7 +71,7 @@
             input {
                 background: none;
                 border: none;
-                width: auto;
+                width: 50%;
                 height: 36px;
                 padding: 4px;
                 font-size: 20px;
@@ -79,6 +79,46 @@
                 &:focus-visible {
                     outline: none;
                 }
+            }
+        }
+    }
+
+    .button-divider {
+        border: none;
+        border-top: 1px solid #2a2a2a;
+        margin: 20px 0;
+    }
+
+    .button-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        .action-button {
+            font-size: 20px;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .primary {
+            background-color: #D4A437;
+            color: #111;
+            border: 1px solid #D4A437;
+
+            &:hover {
+                background-color: #E0B653;
+            }
+        }
+
+        .secondary {
+            background-color: #343434;
+            color: #E0B653;
+            border: 1px solid #E0B653;
+
+            &:hover {
+                background-color: #484848;
             }
         }
     }
