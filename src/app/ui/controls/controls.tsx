@@ -2,16 +2,20 @@
 
 import TopBar from "../topBar/topBar";
 import styles from './controls.module.css';
-import { TileData } from "@/types";
+import { TeamData, TileData } from "@/types";
 import { dispositions } from "@/helper";
 
 type ControlsProps = {
   tiles: TileData[];
   setPlayerLimitAction: (limit: number) => void;
-  allowDoubling: boolean
+  allowDoubling: boolean,
+  teamName: string;
+  setTeamNameAction: (name: string) => void;
+  saveTeamAction: () => void;
+  importTeamAction: (data: TeamData) => void;
 }
 
-export default function Controls({ tiles, setPlayerLimitAction, allowDoubling }: ControlsProps) {
+export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName }: ControlsProps) {
   const maxDispositionCount = allowDoubling ? 2 : 1;
   const dispositionsWithCounts = dispositions.map((disposition) => ({
     ...disposition,
@@ -34,8 +38,13 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling }:
         </div>
 
         <div className={styles.header}>
-          <div className={styles['player-count']}>
-            <label htmlFor="team-size">Maximum number of players</label>
+          <div className={styles['input-container']}>
+            <label htmlFor="team-name">Team Name</label>
+            <input id="team-name" type="text" placeholder="Team A" value={teamName} onChange={(e) => setTeamNameAction(e.target.value)} />
+          </div>
+
+          <div className={styles['input-container']}>
+            <label htmlFor="team-size">Number of Players</label>
             <input id="team-size" type="numeric" placeholder="5" onChange={(e) => setPlayerLimitAction(Number(e.target.value))} />
           </div>
 
@@ -78,6 +87,25 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling }:
               )
             ))}
             </ul>
+          </div>
+
+          <hr className={styles['button-divider']} />
+
+          <div className={styles['button-container']}>
+            <button
+              className={`${styles['action-button']} ${styles['primary']}`}
+              onClick={saveTeamAction}
+            >
+              Save
+            </button>
+
+            <button
+              className={`${styles['action-button']} ${styles['secondary']}`}
+              // @TODO add import functionality
+              // onClick={() => importTeamAction()}
+            >
+              Import
+            </button>
           </div>
         </div>
       </div>
