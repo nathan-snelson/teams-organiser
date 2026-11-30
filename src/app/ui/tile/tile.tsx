@@ -38,8 +38,6 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
     setEditTitle(false);
   };
 
-  console.log('name: ' + editedPlayerName);
-
   return (
     <div className={styles.tile}>
       {
