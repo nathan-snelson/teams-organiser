@@ -4,18 +4,23 @@ import TopBar from "../topBar/topBar";
 import styles from './controls.module.css';
 import { TeamData, TileData } from "@/types";
 import { dispositions } from "@/helper";
+import { useEffect, useState } from "react";
 
 type ControlsProps = {
   tiles: TileData[];
   setPlayerLimitAction: (limit: number) => void;
-  allowDoubling: boolean,
+  allowDoubling: boolean;
   teamName: string;
+  storedTeamData: TeamData[];
+  storedTeamDataAction: (data: TeamData[]) => void;
   setTeamNameAction: (name: string) => void;
   saveTeamAction: () => void;
   importTeamAction: (data: TeamData) => void;
+  removeTeamAction: (id: number) => void;
 }
 
-export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName }: ControlsProps) {
+export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction }: ControlsProps) {
+  const [openModal, setOpenModal] = useState(false);
   const maxDispositionCount = allowDoubling ? 2 : 1;
   const dispositionsWithCounts = dispositions.map((disposition) => ({
     ...disposition,
@@ -29,6 +34,13 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
       !disposition.exclude &&
       disposition.count < maxDispositionCount
   );
+
+  useEffect(() => {
+    const storedTeams = localStorage.getItem("teams-data");
+    if (storedTeams) {
+      storedTeamDataAction(JSON.parse(storedTeams))
+    }
+  }, [storedTeamDataAction])
 
   return (
     <>
@@ -47,6 +59,8 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
             <label htmlFor="team-size">Number of Players</label>
             <input id="team-size" type="numeric" placeholder="5" onChange={(e) => setPlayerLimitAction(Number(e.target.value))} />
           </div>
+
+          <hr className={styles.divider} />
 
           <div className={styles['list-title']}>
             <span>Key</span>
@@ -89,25 +103,70 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
             </ul>
           </div>
 
-          <hr className={styles['button-divider']} />
+          <hr className={styles.divider} />
 
           <div className={styles['button-container']}>
             <button
-              className={`${styles['action-button']} ${styles['primary']}`}
+              className={`${styles['action-button']} ${styles.primary}`}
               onClick={saveTeamAction}
             >
               Save
             </button>
 
             <button
-              className={`${styles['action-button']} ${styles['secondary']}`}
-              // @TODO add import functionality
-              // onClick={() => importTeamAction()}
+              className={`${styles['action-button']} ${styles.secondary}`}
+              disabled={!storedTeamData.length}
+              onClick={() => setOpenModal(true)}
             >
-              Import
+              Saved Teams
             </button>
           </div>
         </div>
+
+        {openModal && (
+          <div
+            className={styles.backdrop}
+            onClick={() => setOpenModal(false)}
+          >
+            <div
+              className={styles.modal}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className={styles['close-button']}
+                onClick={() => setOpenModal(false)}
+              >
+                &times;
+              </button>
+
+              <h3>Stored Teams</h3>
+
+              <ul className={styles['saved-teams-list']}>
+                {storedTeamData.map((team) => (
+                  <li key={team.id}>
+                    <span>{team.name}</span>
+
+                    <div>
+                      <button
+                        className={`${styles['action-button']} ${styles['primary']}`}
+                        onClick={() => importTeamAction(team)}
+                      >
+                        Import
+                      </button>
+
+                      <button
+                        className={`${styles['action-button']} ${styles['secondary']}`}
+                        onClick={() => removeTeamAction(team.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
     </>
     );

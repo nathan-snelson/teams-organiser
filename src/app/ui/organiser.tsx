@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Tile from "./tile/tile";
 import TileSkeleton from "./tile/tileSkeleton";
 import Controls from "./controls/controls";
@@ -16,6 +16,11 @@ export default function Organiser() {
   const playerLimitReached = tiles.length >= playerLimit;
   const [allowDoubling, setAllowDoubling] = useState(false);
   const [teamName, setTeamName] = useState("Team A");
+  const [storedTeamData, setStoredTeamData] = useState<TeamData[]>([]);
+
+  const storedTeamDataAction = useCallback((data: TeamData[]) => {
+    setStoredTeamData(data);
+  }, []);
 
   const setTileDisposition = (tileId: number, name: string) => {
     const disposition = dispositions.find(
@@ -34,19 +39,35 @@ export default function Organiser() {
   };
 
   const saveTeam = () => {
-    const team: TeamData = {
+    const updatedTeamData = [...storedTeamData, {
       id: generateTileId(),
       name: teamName,
       tiles: tiles,
       players: playerLimit
-    }
-    console.log(team);
+    }];
+    setStoredTeamData(updatedTeamData);
+    localStorage.setItem("teams-data", JSON.stringify(updatedTeamData));
   }
+
+  const removeTeam = (id: number) => {
+    const updatedTeams = storedTeamData.filter(
+      (team) => team.id !== id
+    );
+
+    setStoredTeamData(updatedTeams);
+    localStorage.setItem("teams-data", JSON.stringify(updatedTeams));
+  };
 
   const importTeam = (data: TeamData) => {
     setTeamName(data.name);
     setPlayerLimit(data.players);
-    setTiles(data.tiles);
+    setAllowDoubling(data.players > 5);
+    setTiles(
+      data.tiles.map((tile) => ({
+        ...tile,
+        id: generateTileId(),
+      }))
+    );
   }
 
   const addNewTile = () => {
@@ -145,9 +166,12 @@ export default function Organiser() {
           allowDoubling={allowDoubling}
           setPlayerLimitAction={updatePlayerLimit}
           teamName={teamName}
+          storedTeamData={storedTeamData}
+          storedTeamDataAction={storedTeamDataAction}
           setTeamNameAction={(name: string) => setTeamName(name)}
           saveTeamAction={() => saveTeam()}
           importTeamAction={(data: TeamData) => importTeam(data)}
+          removeTeamAction={(id: number) => removeTeam(id)}
         />
       </div>
     </>
