@@ -10,7 +10,7 @@ import { generateTileId, dispositions } from "@/helper";
 
 export default function Organiser() {
   const [tiles, setTiles] = useState<TileData[]>([
-    { id: generateTileId(), disposition: null, factions: [] },
+    { id: generateTileId(), disposition: dispositions[0], factions: [] },
   ]);
   const [playerLimit, setPlayerLimit] = useState(5);
   const playerLimitReached = tiles.length >= playerLimit;
@@ -74,7 +74,7 @@ export default function Organiser() {
     setTiles((currentTiles) => {
       return [
         ...currentTiles,
-        { id: generateTileId(), disposition: null, factions: [] }
+        { id: generateTileId(), disposition: dispositions[0], factions: [] }
       ]
     })
   }

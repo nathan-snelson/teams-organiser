@@ -7,7 +7,7 @@ import { dispositions } from "@/helper";
 
 type TileProps = {
   dispositionChangedAction: (disposition: string) => void;
-  selectedDisposition: Disposition | null;
+  selectedDisposition: Disposition;
   removeTileAction: (id: number) => void;
   tileId: number;
   factions: string[];
@@ -40,13 +40,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
 
   return (
     <div className={styles.tile}>
-      {
-        selectedDisposition && (
-          <div
-            className={`${styles['indicator']} ${styles[selectedDisposition.className]}`}
-          />
-        )
-      }
+      <div className={`${styles['indicator']} ${styles[selectedDisposition.className]}`} />
 
       <div className={styles.title} onPointerLeave={() => setEditTitle(false)}>
         {
@@ -98,7 +92,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
           </li>
         </ul>
 
-        <hr />
+        <hr className={styles.divider} />
 
         <div>
           <select

@@ -8,7 +8,7 @@ export type Disposition = {
 export type TileData = {
   id: number;
   playerName?: string;
-  disposition: Disposition | null;
+  disposition: Disposition;
   factions: string[]
 }
 
