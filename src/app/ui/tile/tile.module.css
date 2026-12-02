@@ -1,10 +1,11 @@
 .tile {
     display: flex;
     flex-direction: column;
-    padding: 16px 0;
-    height: auto;
-    min-height: 310px;
+    padding: 16px;
+    height: 350px;
     width: 378px;
+    border: 1px solid #D4A437;
+    border-radius: 8px;
 
     .take-and-hold {
         background-color: var(--disposition-take-and-hold);
@@ -63,6 +64,12 @@
         }
     }
 
+    .divider {
+        border: none;
+        border-top: 1px solid #2a2a2a;
+        margin: 16px 0;
+    }
+
     .save-button {
         background: none;
         border: none;
@@ -70,7 +77,7 @@
 
         &:hover {
             cursor: pointer;
-            color: #228B22;
+            color: #D4A437;
         }
     }
 
@@ -116,7 +123,7 @@
 
             &:hover {
                 cursor: pointer;
-                color: #228B22;
+                color: #D4A437;
             }
         }
 

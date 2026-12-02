@@ -27,7 +27,7 @@
 
     .control-bar {
         width: 100%;
-        flex-shrink: 0;
+        margin-bottom: 24px;
     }
 
     .header {
@@ -46,6 +46,7 @@
             list-style-type: none;
             padding: 0;
             margin: 0;
+            height: 130px;
 
             li {
                 display: flex;
@@ -66,15 +67,17 @@
 
             label {
                 font-weight: 500;
+                width: 40%;
             }
 
             input {
                 background: none;
-                border: none;
-                width: 50%;
+                border: 1px solid #D4A437;
+                width: 60%;
                 height: 36px;
-                padding: 4px;
+                padding: 8px;
                 font-size: 20px;
+                border-radius: 8px;
 
                 &:focus-visible {
                     outline: none;

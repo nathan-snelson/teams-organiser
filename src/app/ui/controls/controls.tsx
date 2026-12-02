@@ -52,7 +52,7 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
         <div className={styles.header}>
           <div className={styles['input-container']}>
             <label htmlFor="team-name">Team Name</label>
-            <input id="team-name" type="text" placeholder="Team A" value={teamName} onChange={(e) => setTeamNameAction(e.target.value)} />
+            <input id="team-name" type="text" value={teamName} onChange={(e) => setTeamNameAction(e.target.value)} />
           </div>
 
           <div className={styles['input-container']}>
