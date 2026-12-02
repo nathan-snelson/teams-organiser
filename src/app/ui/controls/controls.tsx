@@ -17,10 +17,12 @@ type ControlsProps = {
   saveTeamAction: () => void;
   importTeamAction: (data: TeamData) => void;
   removeTeamAction: (id: number) => void;
+  clearTeamAction: () => void;
 }
 
-export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction }: ControlsProps) {
+export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction, clearTeamAction }: ControlsProps) {
   const [openModal, setOpenModal] = useState(false);
+  const [openConfirmModal, setOpenConfirmModal] = useState(false);
   const maxDispositionCount = allowDoubling ? 2 : 1;
   const dispositionsWithCounts = dispositions.map((disposition) => ({
     ...disposition,
@@ -34,6 +36,18 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
       !disposition.exclude &&
       disposition.count < maxDispositionCount
   );
+
+  const handleTeamRemoved = (id: number) => {
+    removeTeamAction(id);
+    if (storedTeamData.length === 1) {
+      setOpenModal(false);
+    }
+  }
+
+  const handleTeamCleared = () => {
+    clearTeamAction();
+    setOpenConfirmModal(false);
+  }
 
   useEffect(() => {
     const storedTeams = localStorage.getItem("teams-data");
@@ -120,6 +134,13 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
             >
               Saved Teams
             </button>
+
+            <button
+              className={`${styles['action-button']} ${styles.danger}`}
+              onClick={() => setOpenConfirmModal(true)}
+            >
+              Clear
+            </button>
           </div>
         </div>
 
@@ -156,7 +177,7 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
 
                       <button
                         className={`${styles['action-button']} ${styles['secondary']}`}
-                        onClick={() => removeTeamAction(team.id)}
+                        onClick={() => handleTeamRemoved(team.id)}
                       >
                         Delete
                       </button>
@@ -164,6 +185,36 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        )}
+
+        {openConfirmModal && (
+          <div
+            className={styles.backdrop}
+            onClick={() => setOpenConfirmModal(false)}
+          >
+            <div
+              className={styles.modal}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h3>Are you sure you want to clear the team?</h3>
+
+              <div className={styles['modal-button-container']}>
+                <button
+                  className={`${styles['action-button']} ${styles.danger}`}
+                  onClick={() => handleTeamCleared()}
+                >
+                  Yes
+                </button>
+
+                <button
+                  className={`${styles['action-button']} ${styles.secondary}`}
+                  onClick={() => setOpenConfirmModal(false)}
+                >
+                  No
+                </button>
+              </div>
             </div>
           </div>
         )}

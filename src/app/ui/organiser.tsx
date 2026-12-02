@@ -133,6 +133,15 @@ export default function Organiser() {
     )
   }
 
+  const clearTeamAction = () => {
+    setTiles([
+      { id: generateTileId(), disposition: dispositions[0], factions: [] },
+    ]);
+    setPlayerLimit(5);
+    setAllowDoubling(false);
+    setTeamName("Team A");
+  }
+
   return (
     <>
       <div className={styles.organiser}>
@@ -172,6 +181,7 @@ export default function Organiser() {
           saveTeamAction={() => saveTeam()}
           importTeamAction={(data: TeamData) => importTeam(data)}
           removeTeamAction={(id: number) => removeTeam(id)}
+          clearTeamAction={clearTeamAction}
         />
       </div>
     </>
