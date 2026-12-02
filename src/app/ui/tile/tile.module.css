@@ -42,7 +42,7 @@
             font-size: 24px;
 
             &:hover {
-                color: #ff2c2c;
+                color: #C74646;
             }
         }
 
@@ -84,7 +84,7 @@
     .indicator {
         flex: 0 0 6px;
         align-self: stretch;
-        margin-bottom: 16px;
+        margin: 8px 0;
     }
 
     .content {
@@ -137,7 +137,7 @@
             font-size: 24px;
 
             &:hover {
-                color: #ff2c2c;
+                color: #C74646;
             }
         }
 

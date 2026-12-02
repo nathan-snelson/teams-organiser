@@ -25,8 +25,9 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
   const allowNewFaction = factions.length <= 2
   const id = tileId;
 
-  const toggleShow = () => {
-    setIsShow(!show);
+  const saveNewFaction = () => {
+    addFactionAction(id, newFaction);
+    setIsShow(false);
   }
 
   const startEditing = () => {
@@ -38,11 +39,14 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
     setEditTitle(false);
   };
 
-  return (
-    <div className={styles.tile}>
-      <div className={`${styles['indicator']} ${styles[selectedDisposition.className]}`} />
+  const handlePointLeave = () => {
+    setIsShow(false);
+    setEditTitle(false);
+  }
 
-      <div className={styles.title} onPointerLeave={() => setEditTitle(false)}>
+  return (
+    <div className={styles.tile} onPointerLeave={handlePointLeave}>
+      <div className={styles.title}>
         {
           editTitle ? (
             <>
@@ -65,6 +69,8 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
         }
       </div>
 
+      <div className={`${styles['indicator']} ${styles[selectedDisposition.className]}`} />
+
       <div className={styles.content}>
         <ul id="faction-list">
           {factions.map((faction) => (
@@ -73,7 +79,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
               <button className={styles['faction-remove-button']} onClick={() => removeFactionAction(id, faction)}>X</button>
             </li>
           ))}
-          <li style={{ display: allowNewFaction ? 'flex' : 'none' }} onPointerLeave={() => setIsShow(false)}>
+          <li style={{ display: allowNewFaction ? 'flex' : 'none' }}>
             {
               show ? (
                 <input
@@ -82,35 +88,33 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
                   onChange={(e) => setNewFaction(e.target.value)}
                 />
               ) : (
-                  allowNewFaction && (
-                    <span onClick={toggleShow} style={{ width: '75%' }}>Click to add a faction</span>
-                  )
+                allowNewFaction && (
+                  <span onClick={() => setIsShow(true)} style={{ width: '75%' }}>Click to add a faction</span>
+                )
               )
             }
 
-            <button className={styles['faction-button']} style={{ display: show ? 'block' : 'none'}} onClick={() => addFactionAction(id, newFaction)}>+</button>
+            <button className={styles['faction-button']} style={{ display: show ? 'block' : 'none'}} onClick={() => saveNewFaction()}>+</button>
           </li>
         </ul>
 
         <hr className={styles.divider} />
 
-        <div>
-          <select
-            className={styles['disposition-select']}
-            id="disposition-select"
-            value={selectedDisposition?.name ?? ""}
-            onChange={(e) => dispositionChangedAction(e.target.value)}
-          >
-            {dispositions.map((disposition) => (
-              <option
-                key={disposition.name}
-                value={disposition.name}
-              >
-                {disposition.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <select
+          className={styles['disposition-select']}
+          id="disposition-select"
+          value={selectedDisposition?.name ?? ""}
+          onChange={(e) => dispositionChangedAction(e.target.value)}
+        >
+          {dispositions.map((disposition) => (
+            <option
+              key={disposition.name}
+              value={disposition.name}
+            >
+              {disposition.name}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   )

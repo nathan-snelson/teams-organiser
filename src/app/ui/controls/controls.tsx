@@ -71,7 +71,7 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
 
           <div className={styles['input-container']}>
             <label htmlFor="team-size">Number of Players</label>
-            <input id="team-size" type="numeric" placeholder="5" onChange={(e) => setPlayerLimitAction(Number(e.target.value))} />
+            <input id="team-size" type="number" placeholder="5" onChange={(e) => setPlayerLimitAction(Number(e.target.value))} />
           </div>
 
           <hr className={styles.divider} />
@@ -96,25 +96,31 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
 
           <div className={styles['list-title']}>
             <span>Remaining Dispositions</span>
-            <ul id="remaining-disposition-list" className={styles['disposition-list']}>
-            {remainingDispositions.map((disposition) => (
-              !disposition.exclude && (
-                <li
-                  key={'remaining-' + disposition.name}
-                >
-                  <div
-                      className={`${styles['disposition-indicator']} ${styles[disposition.className]}`}
-                  />
-                  <span>{disposition.name}</span>
-                  {
-                    allowDoubling && (
-                      <span>({ disposition.count } / 2)</span>
+            {
+              remainingDispositions.length > 1 ? (
+                <ul id="remaining-disposition-list" className={styles['disposition-list']}>
+                  {remainingDispositions.map((disposition) => (
+                    !disposition.exclude && (
+                      <li
+                        key={'remaining-' + disposition.name}
+                      >
+                        <div
+                            className={`${styles['disposition-indicator']} ${styles[disposition.className]}`}
+                        />
+                        <span>{disposition.name}</span>
+                        {
+                          allowDoubling && (
+                            <span>({ disposition.count } / 2)</span>
+                          )
+                        }
+                      </li>
                     )
-                  }
-                </li>
+                  ))}
+                </ul>
+              ) : (
+                <span>All dispositions used!</span>
               )
-            ))}
-            </ul>
+            }
           </div>
 
           <hr className={styles.divider} />
