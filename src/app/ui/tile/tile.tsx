@@ -39,19 +39,14 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
     setEditTitle(false);
   };
 
-  const handlePointLeave = () => {
-    setIsShow(false);
-    setEditTitle(false);
-  }
-
   return (
-    <div className={styles.tile} onPointerLeave={handlePointLeave}>
+    <div className={styles.tile}>
       <div className={styles.title}>
         {
           editTitle ? (
             <>
               <input
-                id="player-name-input"
+                id={`player-name-input-${id}`}
                 className={styles['header-input']}
                 value={editedPlayerName}
                 onChange={(e) => setEditedPlayerName(e.target.value)}
@@ -63,7 +58,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
             <>
               <h2 onClick={startEditing}> { editedPlayerName } </h2>
 
-              <button className={styles['close-button']} onClick={() => removeTileAction(id)}>X</button>
+              <button className={styles['close-button']} onClick={() => removeTileAction(id)}>&times;</button>
             </>
           )
         }
@@ -72,11 +67,11 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
       <div className={`${styles['indicator']} ${styles[selectedDisposition.className]}`} />
 
       <div className={styles.content}>
-        <ul id="faction-list">
+        <ul id={`faction-list-${id}`}>
           {factions.map((faction) => (
             <li key={faction}>
               {faction}
-              <button className={styles['faction-remove-button']} onClick={() => removeFactionAction(id, faction)}>X</button>
+              <button className={styles['faction-remove-button']} onClick={() => removeFactionAction(id, faction)}>&times;</button>
             </li>
           ))}
           <li style={{ display: allowNewFaction ? 'flex' : 'none' }}>
@@ -85,6 +80,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
                 <input
                   className={styles['faction-input']}
                   placeholder="Faction.."
+                  id={`faction-input-${id}`}
                   onChange={(e) => setNewFaction(e.target.value)}
                 />
               ) : (
@@ -102,7 +98,7 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
 
         <select
           className={styles['disposition-select']}
-          id="disposition-select"
+          id={`disposition-select-${id}`}
           value={selectedDisposition?.name ?? ""}
           onChange={(e) => dispositionChangedAction(e.target.value)}
         >

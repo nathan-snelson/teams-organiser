@@ -21,7 +21,7 @@ type ControlsProps = {
 }
 
 export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction, clearTeamAction }: ControlsProps) {
-  const [openModal, setOpenModal] = useState(false);
+  const [openSavedTeamModal, setOpenSavedTeamModal] = useState(false);
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
   const maxDispositionCount = allowDoubling ? 2 : 1;
   const dispositionsWithCounts = dispositions.map((disposition) => ({
@@ -30,6 +30,7 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
       (tile) => tile.disposition?.name === disposition.name
     ).length,
   }));
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const remainingDispositions = dispositionsWithCounts.filter(
     (disposition) =>
@@ -40,13 +41,23 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
   const handleTeamRemoved = (id: number) => {
     removeTeamAction(id);
     if (storedTeamData.length === 1) {
-      setOpenModal(false);
+      setOpenSavedTeamModal(false);
     }
   }
 
   const handleTeamCleared = () => {
     clearTeamAction();
     setOpenConfirmModal(false);
+  }
+
+  const handleOpenSavedTeamModal = () => {
+    setOpenSavedTeamModal(true);
+    setMobileMenuOpen(false);
+  }
+
+  const handleOpenConfirmModal = () => {
+    setOpenConfirmModal(true)
+    setMobileMenuOpen(false);
   }
 
   useEffect(() => {
@@ -56,175 +67,208 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
     }
   }, [storedTeamDataAction])
 
+
   return (
-    <>
-      <div className={styles.controls}>
-        <div className={styles['control-bar']}>
-          <TopBar></TopBar>
+  <>
+    {/* Mobile header */}
+    <div className={styles["mobile-header"]}>
+      <button
+        className={styles["menu-button"]}
+        onClick={() => setMobileMenuOpen(true)}
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+      <div className={styles["mobile-logo"]}>
+        <TopBar />
+      </div>
+    </div>
+
+    {/* Sidebar backdrop */}
+    {mobileMenuOpen && (
+      <div
+        className={styles["mobile-backdrop"]}
+        onClick={() => setMobileMenuOpen(false)}
+      />
+    )}
+
+    {/* Sidebar */}
+    <div
+      className={`${styles.controls} ${
+        mobileMenuOpen ? styles["mobile-open"] : ""
+      }`}
+    >
+      <button
+        className={styles["mobile-close"]}
+        onClick={() => setMobileMenuOpen(false)}
+        aria-label="Close menu"
+      >
+        &times;
+      </button>
+
+      <div className={styles["control-bar"]}>
+        <TopBar />
+      </div>
+
+      <div className={styles.header}>
+        <div className={styles["input-container"]}>
+          <label htmlFor="team-name">Team Name</label>
+          <input
+            id="team-name"
+            type="text"
+            value={teamName}
+            onChange={(e) => setTeamNameAction(e.target.value)}
+          />
         </div>
 
-        <div className={styles.header}>
-          <div className={styles['input-container']}>
-            <label htmlFor="team-name">Team Name</label>
-            <input id="team-name" type="text" value={teamName} onChange={(e) => setTeamNameAction(e.target.value)} />
-          </div>
+        <div className={styles["input-container"]}>
+          <label htmlFor="team-size">Number of Players</label>
+          <input
+            id="team-size"
+            type="number"
+            placeholder="5"
+            onChange={(e) => setPlayerLimitAction(Number(e.target.value))}
+          />
+        </div>
 
-          <div className={styles['input-container']}>
-            <label htmlFor="team-size">Number of Players</label>
-            <input id="team-size" type="number" placeholder="5" onChange={(e) => setPlayerLimitAction(Number(e.target.value))} />
-          </div>
+        <hr className={styles.divider} />
 
-          <hr className={styles.divider} />
-
-          <div className={styles['list-title']}>
-            <span>Key</span>
-            <ul id="disposition-key" className={styles['disposition-list']}>
-              {dispositions.map((disposition) => (
+        <div className={styles["list-title"]}>
+          <span>Key</span>
+          <ul id="disposition-key" className={styles["disposition-list"]}>
+            {dispositions.map(
+              (disposition) =>
                 !disposition.exclude && (
-                  <li
-                    key={disposition.name}
-                  >
+                  <li key={disposition.name}>
                     <div
-                        className={`${styles['disposition-indicator']} ${styles[disposition.className]}`}
+                      className={`${styles["disposition-indicator"]} ${styles[disposition.className]}`}
                     />
                     <span>{disposition.name}</span>
                   </li>
-                )
+                ),
+            )}
+          </ul>
+        </div>
+
+        <div className={styles["list-title"]}>
+          <span>Remaining Dispositions</span>
+          {remainingDispositions.length > 1 ? (
+            <ul
+              id="remaining-disposition-list"
+              className={styles["disposition-list"]}
+            >
+              {remainingDispositions.map(
+                (disposition) =>
+                  !disposition.exclude && (
+                    <li key={"remaining-" + disposition.name}>
+                      <div
+                        className={`${styles["disposition-indicator"]} ${styles[disposition.className]}`}
+                      />
+                      <span>{disposition.name}</span>
+                      {allowDoubling && <span>({disposition.count} / 2)</span>}
+                    </li>
+                  ),
+              )}
+            </ul>
+          ) : (
+            <span>All dispositions used!</span>
+          )}
+        </div>
+
+        <hr className={styles.divider} />
+
+        <div className={styles["button-container"]}>
+          <button
+            className={`${styles["action-button"]} ${styles.primary}`}
+            onClick={saveTeamAction}
+          >
+            Save
+          </button>
+
+          <button
+            className={`${styles["action-button"]} ${styles.secondary}`}
+            disabled={!storedTeamData.length}
+            onClick={() => handleOpenSavedTeamModal()}
+          >
+            Saved Teams
+          </button>
+
+          <button
+            className={`${styles["action-button"]} ${styles.danger}`}
+            onClick={() => handleOpenConfirmModal()}
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      {openSavedTeamModal && (
+        <div className={styles.backdrop} onClick={() => setOpenSavedTeamModal(false)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <button
+              className={styles["close-button"]}
+              onClick={() => setOpenSavedTeamModal(false)}
+            >
+              &times;
+            </button>
+
+            <h3>Stored Teams</h3>
+
+            <ul className={styles["saved-teams-list"]}>
+              {storedTeamData.map((team) => (
+                <li key={team.id}>
+                  <span>{team.name}</span>
+
+                  <div>
+                    <button
+                      className={`${styles["action-button"]} ${styles["primary"]}`}
+                      onClick={() => importTeamAction(team)}
+                    >
+                      Import
+                    </button>
+
+                    <button
+                      className={`${styles["action-button"]} ${styles["secondary"]}`}
+                      onClick={() => handleTeamRemoved(team.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
-
-          <div className={styles['list-title']}>
-            <span>Remaining Dispositions</span>
-            {
-              remainingDispositions.length > 1 ? (
-                <ul id="remaining-disposition-list" className={styles['disposition-list']}>
-                  {remainingDispositions.map((disposition) => (
-                    !disposition.exclude && (
-                      <li
-                        key={'remaining-' + disposition.name}
-                      >
-                        <div
-                            className={`${styles['disposition-indicator']} ${styles[disposition.className]}`}
-                        />
-                        <span>{disposition.name}</span>
-                        {
-                          allowDoubling && (
-                            <span>({ disposition.count } / 2)</span>
-                          )
-                        }
-                      </li>
-                    )
-                  ))}
-                </ul>
-              ) : (
-                <span>All dispositions used!</span>
-              )
-            }
-          </div>
-
-          <hr className={styles.divider} />
-
-          <div className={styles['button-container']}>
-            <button
-              className={`${styles['action-button']} ${styles.primary}`}
-              onClick={saveTeamAction}
-            >
-              Save
-            </button>
-
-            <button
-              className={`${styles['action-button']} ${styles.secondary}`}
-              disabled={!storedTeamData.length}
-              onClick={() => setOpenModal(true)}
-            >
-              Saved Teams
-            </button>
-
-            <button
-              className={`${styles['action-button']} ${styles.danger}`}
-              onClick={() => setOpenConfirmModal(true)}
-            >
-              Clear
-            </button>
-          </div>
         </div>
+      )}
 
-        {openModal && (
-          <div
-            className={styles.backdrop}
-            onClick={() => setOpenModal(false)}
-          >
-            <div
-              className={styles.modal}
-              onClick={(e) => e.stopPropagation()}
-            >
+      {openConfirmModal && (
+        <div
+          className={styles.backdrop}
+          onClick={() => setOpenConfirmModal(false)}
+        >
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <h3>Are you sure you want to clear the team?</h3>
+
+            <div className={styles["modal-button-container"]}>
               <button
-                className={styles['close-button']}
-                onClick={() => setOpenModal(false)}
+                className={`${styles["action-button"]} ${styles.danger}`}
+                onClick={() => handleTeamCleared()}
               >
-                &times;
+                Yes
               </button>
 
-              <h3>Stored Teams</h3>
-
-              <ul className={styles['saved-teams-list']}>
-                {storedTeamData.map((team) => (
-                  <li key={team.id}>
-                    <span>{team.name}</span>
-
-                    <div>
-                      <button
-                        className={`${styles['action-button']} ${styles['primary']}`}
-                        onClick={() => importTeamAction(team)}
-                      >
-                        Import
-                      </button>
-
-                      <button
-                        className={`${styles['action-button']} ${styles['secondary']}`}
-                        onClick={() => handleTeamRemoved(team.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <button
+                className={`${styles["action-button"]} ${styles.secondary}`}
+                onClick={() => setOpenConfirmModal(false)}
+              >
+                No
+              </button>
             </div>
           </div>
-        )}
-
-        {openConfirmModal && (
-          <div
-            className={styles.backdrop}
-            onClick={() => setOpenConfirmModal(false)}
-          >
-            <div
-              className={styles.modal}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <h3>Are you sure you want to clear the team?</h3>
-
-              <div className={styles['modal-button-container']}>
-                <button
-                  className={`${styles['action-button']} ${styles.danger}`}
-                  onClick={() => handleTeamCleared()}
-                >
-                  Yes
-                </button>
-
-                <button
-                  className={`${styles['action-button']} ${styles.secondary}`}
-                  onClick={() => setOpenConfirmModal(false)}
-                >
-                  No
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </>
-    );
+        </div>
+      )}
+    </div>
+  </>
+  );
 }

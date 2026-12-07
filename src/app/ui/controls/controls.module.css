@@ -227,3 +227,100 @@
       }
     }
 }
+
+/* Mobile navigation - hidden on desktop */
+
+.mobile-header {
+    display: none;
+}
+
+.mobile-close {
+    display: none;
+}
+
+.mobile-backdrop {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    .mobile-header {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        align-items: center;
+        justify-content: center;
+        background: var(--background);
+        z-index: 1000;
+        border-bottom: 1px solid #D4A437;
+    }
+
+    .menu-button {
+        position: absolute;
+        left: 18px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-primary);
+    }
+
+    .mobile-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Hide the original sidebar */
+
+    .controls {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100dvh;
+        overflow-y: auto;
+        background: var(--background);
+        z-index: 1100;
+        transition: left 0.3s ease;
+        padding-top: 55px;
+    }
+
+    /* Open sidebar */
+
+    .controls.mobile-open {
+        left: 0;
+    }
+
+    .mobile-close {
+        display: block;
+        position: absolute;
+        top: 12px;
+        right: 20px;
+        z-index: 10;
+        background: none;
+        border: none;
+        font-size: 32px;
+        cursor: pointer;
+        color: var(--text-primary);
+    }
+
+    /* Hide duplicate logo in sidebar */
+
+    .control-bar {
+        display: none;
+    }
+
+    /* Dark background behind sidebar */
+
+    .mobile-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1050;
+    }
+}
