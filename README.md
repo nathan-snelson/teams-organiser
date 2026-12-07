@@ -79,8 +79,10 @@ teams-organiser/
 ├── src/
 │   ├── app/
 │   │   ├── ui/
-│   │   │   ├── controls.tsx
+│   │   │   ├── controls/
 │   │   │   └── tile/
+│   │   │   └── topBar/
+│   │   │   └── organiser.tsx
 │   │   ├── page.tsx
 │   │   ├── layout.tsx
 │   │   └── globals.css
