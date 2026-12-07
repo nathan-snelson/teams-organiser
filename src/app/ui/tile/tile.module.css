@@ -36,13 +36,13 @@
             opacity: 0;
             visibility: hidden;
             background: none;
-            color: #FFF;
+            color: #C74646;
             cursor: pointer;
             border: none;
-            font-size: 24px;
+            font-size: 32px;
 
             &:hover {
-                color: #C74646;
+                color: #D65F5F;
             }
         }
 
@@ -131,13 +131,13 @@
             opacity: 0;
             visibility: hidden;
             background: none;
-            color: #FFF;
+            color: #C74646;
             cursor: pointer;
             border: none;
-            font-size: 24px;
+            font-size: 32px;
 
             &:hover {
-                color: #C74646;
+                color: #D65F5F;
             }
         }
 
@@ -152,7 +152,7 @@
             border: none;
             font-size: 24px;
             width: 100%;
-            padding-top: 16px;
+            padding: 4px;
 
             option {
                 background: #000;
@@ -160,6 +160,62 @@
 
             &:focus-visible {
                 outline: none;
+            }
+        }
+    }
+}
+
+/* Responsive player tiles */
+
+@media (max-width: 767px) {
+    .tile {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: 274px;
+        padding: 12px;
+
+        .title {
+            .header-input {
+                font-size: 23px;
+                min-width: 0;
+            }
+
+            .close-button {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        .content {
+            ul {
+                min-height: unset;
+            }
+
+            li {
+                font-size: 18px;
+                padding-bottom: 8px;
+                gap: 8px;
+            }
+
+            .faction-input {
+                font-size: 18px;
+                min-width: 0;
+            }
+
+            .faction-button,
+            .faction-remove-button {
+                font-size: 20px;
+            }
+
+            .faction-remove-button {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .disposition-select {
+                font-size: 18px;
             }
         }
     }

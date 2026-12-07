@@ -27,19 +27,19 @@
   background-color: var(--foreground);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
+  .page {
+    width: 100%;
+    min-height: 100dvh;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
   .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    align-items: stretch;
   }
 }
 
