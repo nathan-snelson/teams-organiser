@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 
 type ControlsProps = {
   tiles: TileData[];
+  playerLimit: number;
   setPlayerLimitAction: (limit: number) => void;
   allowDoubling: boolean;
   teamName: string;
@@ -20,7 +21,7 @@ type ControlsProps = {
   clearTeamAction: () => void;
 }
 
-export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction, clearTeamAction }: ControlsProps) {
+export default function Controls({ tiles, playerLimit, setPlayerLimitAction, allowDoubling, setTeamNameAction, saveTeamAction, importTeamAction, teamName, storedTeamData, storedTeamDataAction, removeTeamAction, clearTeamAction }: ControlsProps) {
   const [openSavedTeamModal, setOpenSavedTeamModal] = useState(false);
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
   const maxDispositionCount = allowDoubling ? 2 : 1;
@@ -31,6 +32,7 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
     ).length,
   }));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const teamSize: number[] = [4, 5, 6, 8];
 
   const remainingDispositions = dispositionsWithCounts.filter(
     (disposition) =>
@@ -66,7 +68,6 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
       storedTeamDataAction(JSON.parse(storedTeams))
     }
   }, [storedTeamDataAction])
-
 
   return (
   <>
@@ -124,12 +125,17 @@ export default function Controls({ tiles, setPlayerLimitAction, allowDoubling, s
 
         <div className={styles["input-container"]}>
           <label htmlFor="team-size">Number of Players</label>
-          <input
+          <select
             id="team-size"
-            type="number"
-            placeholder="5"
+            value={playerLimit}
             onChange={(e) => setPlayerLimitAction(Number(e.target.value))}
-          />
+          >
+            {teamSize.map((size) => (
+              <option key={`${size}-option`} value={size}>
+                { size }
+              </option>
+            ))}
+          </select>
         </div>
 
         <hr className={styles.divider} />

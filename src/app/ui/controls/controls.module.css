@@ -70,12 +70,13 @@
                 width: 40%;
             }
 
-            input {
+            input,
+            select {
                 background: none;
                 border: 1px solid #D4A437;
                 width: 60%;
                 height: 36px;
-                padding: 8px;
+                padding: 6px;
                 font-size: 20px;
                 border-radius: 8px;
 

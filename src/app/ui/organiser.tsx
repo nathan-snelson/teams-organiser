@@ -173,6 +173,7 @@ export default function Organiser() {
         <Controls
           tiles={tiles}
           allowDoubling={allowDoubling}
+          playerLimit={playerLimit}
           setPlayerLimitAction={updatePlayerLimit}
           teamName={teamName}
           storedTeamData={storedTeamData}

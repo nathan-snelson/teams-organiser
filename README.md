@@ -80,8 +80,8 @@ teams-organiser/
 │   ├── app/
 │   │   ├── ui/
 │   │   │   ├── controls/
-│   │   │   └── tile/
-│   │   │   └── topBar/
+│   │   │   ├── tile/
+│   │   │   ├── topBar/
 │   │   │   └── organiser.tsx
 │   │   ├── page.tsx
 │   │   ├── layout.tsx
