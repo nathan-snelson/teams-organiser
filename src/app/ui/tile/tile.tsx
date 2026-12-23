@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Disposition } from "@/types";
 import styles from './tile.module.css';
-import { dispositions } from "@/helper";
+import { dispositions, factionData } from "@/helper";
 
 type TileProps = {
   dispositionChangedAction: (disposition: string) => void;
@@ -18,16 +18,15 @@ type TileProps = {
 };
 
 export default function Tile({ dispositionChangedAction, selectedDisposition, removeTileAction, tileId, factions, addFactionAction, removeFactionAction, setPlayerNameAction, playerName }: TileProps) {
-  const [newFaction, setNewFaction] = useState("");
-  const [show, setIsShow] = useState(false);
+  const [newFaction] = useState("");
   const [editTitle, setEditTitle] = useState(false);
   const [editedPlayerName, setEditedPlayerName] = useState(playerName);
-  const allowNewFaction = factions.length <= 2
+  const allowNewFaction = factions.length <= 2;
   const id = tileId;
 
-  const saveNewFaction = () => {
-    addFactionAction(id, newFaction);
-    setIsShow(false);
+  const saveNewFaction = (factionName: string) => {
+    if (factionName === 'Select a Faction') return;
+    addFactionAction(id, factionName);
   }
 
   const startEditing = () => {
@@ -74,24 +73,28 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
               <button className={styles['faction-remove-button']} onClick={() => removeFactionAction(id, faction)}>&times;</button>
             </li>
           ))}
-          <li style={{ display: allowNewFaction ? 'flex' : 'none' }}>
-            {
-              show ? (
-                <input
-                  className={styles['faction-input']}
-                  placeholder="Faction.."
-                  id={`faction-input-${id}`}
-                  onChange={(e) => setNewFaction(e.target.value)}
-                />
-              ) : (
-                allowNewFaction && (
-                  <span onClick={() => setIsShow(true)} style={{ width: '75%' }}>Click to add a faction</span>
-                )
-              )
-            }
-
-            <button className={styles['faction-button']} style={{ display: show ? 'block' : 'none'}} onClick={() => saveNewFaction()}>+</button>
-          </li>
+          {
+            allowNewFaction && (
+              <li>
+                <select
+                  className={styles["faction-selector"]}
+                  id={`faction-select-${id}`}
+                  onChange={(e) => saveNewFaction(e.target.value)}
+                >
+                  {
+                    factionData.map((factionDataOption) => (
+                      <option
+                        key={`${factionDataOption}-option`}
+                        value={factionDataOption}
+                      >
+                        {factionDataOption}
+                      </option>
+                    ))
+                  }
+                </select>
+              </li>
+            )
+          }
         </ul>
 
         <hr className={styles.divider} />

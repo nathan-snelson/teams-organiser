@@ -12,3 +12,30 @@ export const dispositions: Disposition[] = [
   { name: 'Purge the Foe', className: 'purge', count: 0 },
   { name: 'Disruption', className: 'disruption', count: 0 }
 ];
+
+export const factionData: string[] = [
+  "Select a Faction",
+  "Adeptus Astartes",
+  "Adeptus Custodes",
+  "Adeptus Mechanicus",
+  "Astra Militarum",
+  "Adepta Sororitas",
+  "Imperial Knights",
+  "Imperial Agents",
+  "Grey Knights",
+  "Deathwatch",
+  "Chaos Space Marines",
+  "Death Guard",
+  "Thousand Sons",
+  "World Eaters",
+  "Chaos Daemons",
+  "Chaos Knights",
+  "Aeldari",
+  "Drukhari",
+  "Necrons",
+  "Orks",
+  "T'au Empire",
+  "Tyranids",
+  "Genestealer Cults",
+  "Leagues of Votann"
+];
