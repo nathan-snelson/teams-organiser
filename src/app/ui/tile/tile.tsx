@@ -1,32 +1,36 @@
 'use client'
 
 import { useState } from "react";
-import { Disposition } from "@/types";
+import { Disposition, Faction } from "@/types";
 import styles from './tile.module.css';
-import { dispositions, factionData } from "@/helper";
+import { dispositions, factionData, getFactionData } from "@/helper";
+import Image from "next/image";
 
 type TileProps = {
   dispositionChangedAction: (disposition: string) => void;
   selectedDisposition: Disposition;
   removeTileAction: (id: number) => void;
   tileId: number;
-  factions: string[];
+  factions: Faction[];
   playerName: string;
-  addFactionAction: (tileId: number, faction: string) => void;
-  removeFactionAction: (tileId: number, faction: string) => void;
+  addFactionAction: (tileId: number, faction: Faction) => void;
+  removeFactionAction: (tileId: number, faction: Faction) => void;
   setPlayerNameAction: (tileId: number, playerName: string) => void;
 };
 
 export default function Tile({ dispositionChangedAction, selectedDisposition, removeTileAction, tileId, factions, addFactionAction, removeFactionAction, setPlayerNameAction, playerName }: TileProps) {
-  const [newFaction] = useState("");
   const [editTitle, setEditTitle] = useState(false);
   const [editedPlayerName, setEditedPlayerName] = useState(playerName);
+  const [selectedFaction, setSelectedFaction] = useState('Select a Faction');
   const allowNewFaction = factions.length <= 2;
   const id = tileId;
 
   const saveNewFaction = (factionName: string) => {
     if (factionName === 'Select a Faction') return;
-    addFactionAction(id, factionName);
+    const faction = getFactionData(factionName);
+    if (!faction) return;
+    addFactionAction(id, faction);
+    setSelectedFaction('Select a Faction');
   }
 
   const startEditing = () => {
@@ -68,8 +72,16 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
       <div className={styles.content}>
         <ul id={`faction-list-${id}`}>
           {factions.map((faction) => (
-            <li key={faction}>
-              {faction}
+            <li key={faction.name}>
+              <div className={styles['faction-details']}>
+                <Image
+                  src={faction.factionIcon}
+                  alt={`${faction.name} logo`}
+                  height={24}
+                  width={24}
+                />
+                {faction.name}
+              </div>
               <button className={styles['faction-remove-button']} onClick={() => removeFactionAction(id, faction)}>&times;</button>
             </li>
           ))}
@@ -80,14 +92,18 @@ export default function Tile({ dispositionChangedAction, selectedDisposition, re
                   className={styles["faction-selector"]}
                   id={`faction-select-${id}`}
                   onChange={(e) => saveNewFaction(e.target.value)}
+                  value={selectedFaction}
                 >
+                  <option value="Select a Faction" disabled>
+                    Select a Faction
+                  </option>
                   {
                     factionData.map((factionDataOption) => (
                       <option
-                        key={`${factionDataOption}-option`}
-                        value={factionDataOption}
+                        key={`${factionDataOption.name}-option-${id}`}
+                        value={factionDataOption.name}
                       >
-                        {factionDataOption}
+                        {factionDataOption.name}
                       </option>
                     ))
                   }
