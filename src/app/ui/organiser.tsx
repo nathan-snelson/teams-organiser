@@ -5,7 +5,7 @@ import Tile from "./tile/tile";
 import TileSkeleton from "./tile/tileSkeleton";
 import Controls from "./controls/controls";
 import styles from './organiser.module.css';
-import { TileData, TeamData } from "@/types";
+import { TileData, TeamData, Faction } from "@/types";
 import { generateTileId, dispositions } from "@/helper";
 
 export default function Organiser() {
@@ -91,7 +91,7 @@ export default function Organiser() {
     setPlayerLimit(limit);
   }
 
-  const addFaction = (tileId: number, newFaction: string) => {
+  const addFaction = (tileId: number, newFaction: Faction) => {
       setTiles((currentTiles) =>
         currentTiles.map((tile) =>
           tile.id === tileId
@@ -104,14 +104,14 @@ export default function Organiser() {
     );
   }
 
-  const removeFaction = (tileId: number, oldFaction: string) => {
+  const removeFaction = (tileId: number, oldFaction: Faction) => {
     setTiles((currentTiles) =>
       currentTiles.map((tile) =>
         tile.id === tileId
           ? {
             ...tile,
               factions: tile.factions.filter(
-              (currentFaction) => currentFaction !== oldFaction
+              (currentFaction) => currentFaction.name !== oldFaction.name
             ),
           }
         : tile

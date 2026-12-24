@@ -9,7 +9,7 @@ export type TileData = {
   id: number;
   playerName?: string;
   disposition: Disposition;
-  factions: string[]
+  factions: Faction[]
 }
 
 export type TeamData = {
@@ -18,3 +18,8 @@ export type TeamData = {
   players: number;
   tiles: TileData[];
 }
+
+export type Faction = {
+  name: string;
+  factionIcon: string;
+};
