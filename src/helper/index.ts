@@ -59,6 +59,10 @@ export const factionData: Faction[] = [
     factionIcon: "/factions/death-guard.svg"
   },
   {
+    name: "Emperors Children",
+    factionIcon: "/factions/emperors-children.svg"
+  },
+  {
     name: "Thousand Sons",
     factionIcon: "/factions/thousand-sons.svg"
   },
